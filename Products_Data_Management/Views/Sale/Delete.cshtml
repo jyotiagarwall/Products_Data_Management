@@ -1,0 +1,47 @@
+﻿@model Products_Data_Management.Sale
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete Sold Product</h2>
+
+
+<div>
+    
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayName("Sold Product")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Sale_Prod)
+        </dd>
+
+        <dt>
+            @Html.DisplayName("Sold Quantity")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Sale_Quantity)
+        </dd>
+
+        <dt>
+            @Html.DisplayName("Sold Date")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Sale_date)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-danger" /> |
+            @Html.ActionLink("Cancel", "DisplaySales")
+        </div>
+    }
+</div>

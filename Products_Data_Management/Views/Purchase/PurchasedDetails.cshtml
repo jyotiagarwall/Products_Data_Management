@@ -1,0 +1,41 @@
+﻿@model Products_Data_Management.Purchase
+
+@{
+    ViewBag.Title = "PurchasedDetails";
+}
+
+<h2>Purchased Product Details</h2>
+
+<div>
+    
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayName("Purchased Product")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Purchase_Prod)
+        </dd>
+
+        <dt>
+            @Html.DisplayName("Purchased Quantity")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Purchase_Quantity)
+        </dd>
+
+        <dt>
+            @Html.DisplayName("Purchased date")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Purchase_date)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Update", "UpdatePurchasedProduct", new { id = Model.Id }, new {@class="btn btn-danger" }) |
+    @Html.ActionLink("Cancel", "DisplayPurchase")
+</p>

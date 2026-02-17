@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Products_Data_Management.Product>
+
+@{
+    ViewBag.Title = "Product_Details";
+}
+
+<h2>Product_Details</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create","Product",new {@class="btn btn-primary"})
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayName("Product_Name")
+        </th>
+        <th>
+            @Html.DisplayName("Product_Qunatity")
+        </th>
+        <th>
+            @Html.DisplayName("Actions")
+        </th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Product_Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Product_Qunatity)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "UpdateProduct", new { id=item.Id }, new {@class="btn btn-primary" }) |
+            @Html.ActionLink("Details", "Details", new { id=item.Id }, new { @class = "btn btn-success" }) |
+            @Html.ActionLink("Delete", "DeleteProduct", new { id=item.Id }, new { @class = "btn btn-danger" })
+        </td>
+    </tr>
+}
+
+</table>

@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Products_Data_Management.Purchase>
+
+@{
+    ViewBag.Title = "Display Purchased Product";
+}
+
+<h2>Display Purchase</h2>
+
+<p>
+    @Html.ActionLink("Purchase New Product", "PurchaseProduct","Purchase", new {@class="btn btn-primary" })
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayName("Purchased Product")
+        </th>
+        <th>
+            @Html.DisplayName("Purchased Quantity")
+        </th>
+        <th>
+            @Html.DisplayName("Purchased date")
+        </th>
+        <th>
+            @Html.DisplayName("Actions")
+        </th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Purchase_Prod)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Purchase_Quantity)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Purchase_date)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "UpdatePurchasedProduct", "Purchase", new { id=item.Id }, new {@class= "btn btn-primary " }) |
+            @Html.ActionLink("Details", "PurchasedDetails", new { id=item.Id }, new { @class = "btn btn-success " }) |
+            @Html.ActionLink("Delete", "DeletePurchasedProduct", new { id=item.Id }, new { @class = "btn btn-danger " })
+        </td>
+    </tr>
+}
+
+</table>
